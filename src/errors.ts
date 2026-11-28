@@ -8,8 +8,6 @@
  * @since 0.1.0
  */
 
-import { assertNever } from "./utils.js";
-
 /**
  * The set of all crypto-error discriminator values.
  *
@@ -149,5 +147,3 @@ export function ensureCryptoError(e: unknown, algorithm?: string): CryptoError {
     }
     return new CryptoError(typeof e === "string" ? e : "unknown crypto error", algorithm);
 }
-
-void assertNever; // referenced for tree-shaking safety in bundlers
