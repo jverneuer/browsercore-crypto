@@ -16,8 +16,8 @@ implement it: the pure-JS noble backends exported here, a `node:crypto` adapter,
 a blocking HSM client, or a wasm build with sync exports. Async-native APIs,
 WebCrypto (`SubtleCrypto`) above all, **cannot** implement it: a Promise-based
 API cannot be served from a sync method signature. The canonical rationale lives
-in the design-decisions note shipped with
-[`@browsercore/contracts` ≥ 0.2.6](https://github.com/jverneuer/browsercore-contracts/blob/main/docs/design-decisions.md).
+in the [design-decisions note](https://github.com/jverneuer/browsercore-contracts/blob/main/docs/design-decisions.md)
+in the `@browsercore/contracts` repository.
 
 The concrete `node:crypto`-backed provider (randomness, hashing, HKDF, AEAD,
 signature verification) is wired in the
