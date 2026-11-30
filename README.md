@@ -11,12 +11,12 @@ X25519 and NIST-curve ECDH (`@noble/curves`) plus ML-KEM-768
 zero `node:*` imports. Higher layers (TLS, mostly) compose exclusively
 through the `CryptoProvider` interface, never `node:crypto` directly.
 
-**The interface is synchronous by design.** Any *synchronous* backend can
-implement it: the pure-JS noble backends exported here, a `node:crypto` adapter,
-a blocking HSM client, or a wasm build with sync exports. Async-native APIs,
-WebCrypto (`SubtleCrypto`) above all, **cannot** implement it: a Promise-based
-API cannot be served from a sync method signature. The canonical rationale lives
-in the [design-decisions note](https://github.com/jverneuer/browsercore-contracts/blob/main/docs/design-decisions.md)
+The interface is synchronous by design. Any *synchronous* backend can implement
+it: the pure-JS noble backends exported here, a `node:crypto` adapter, a
+blocking HSM client, or a wasm build with sync exports. Async-native APIs,
+WebCrypto (`SubtleCrypto`) above all, cannot implement it: a Promise-based API
+cannot be served from a sync method signature. The canonical rationale lives in
+the [design-decisions note](https://github.com/jverneuer/browsercore-contracts/blob/main/docs/design-decisions.md)
 in the `@browsercore/contracts` repository.
 
 The concrete `node:crypto`-backed provider (randomness, hashing, HKDF, AEAD,
@@ -77,7 +77,7 @@ const provider: CryptoProvider = mySyncProvider;
 | `MLKEM768_*_LENGTH` | constants | FIPS 203 parameter-set byte sizes |
 | `CryptoSessionId` | branded type | Derived-session identifier |
 | `X25519KeyPair` | interface | X25519 public + secret key |
-| `CryptoErrorKind` | union | `"CryptoError" \| "UnsupportedAlgorithmError" \| "DecryptError"` — the discriminator each error class carries on `kind` |
+| `CryptoErrorKind` | union | `"CryptoError" \| "UnsupportedAlgorithmError" \| "DecryptError"`. The discriminator each error class carries on `kind` |
 | `CryptoError` | class | Base typed error (carries `algorithm` + `cause`) |
 | `UnsupportedAlgorithmError` | class | Requested algorithm not supported |
 | `DecryptError` | class | AEAD authentication failure |
@@ -90,7 +90,7 @@ self-contained files in this repo, with no shared tooling package involved.
 
 | Concern | Mechanism |
 | --- | --- |
-| TypeScript | Standalone `tsconfig.json` — `target`/`lib` ES2024, `module`/`moduleResolution` NodeNext, and the strict flags `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noPropertyAccessFromIndexSignature`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUnusedLocals`, `noUnusedParameters`, `useUnknownInCatchVariables`, `allowUnreachableCode: false`, `allowUnusedLabels: false`, `isolatedModules`, `verbatimModuleSyntax` |
+| TypeScript | Standalone `tsconfig.json`: `target`/`lib` ES2024, `module`/`moduleResolution` NodeNext, and the strict flags `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noPropertyAccessFromIndexSignature`, `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUnusedLocals`, `noUnusedParameters`, `useUnknownInCatchVariables`, `allowUnreachableCode: false`, `allowUnusedLabels: false`, `isolatedModules`, `verbatimModuleSyntax` |
 | Tests | Plain `vitest.config.ts` (`defineConfig` from `vitest/config`): node environment, v8 coverage over `src/**` with `json-summary` reporter, thresholds `statements: 93`, `branches: 93`, `functions: 90`, `lines: 93` |
 | Lint | Self-contained `oxlint.config.ts` (`defineConfig` from `oxlint`): `correctness`/`suspicious`/`pedantic` categories as errors, `perf` as warning, `style` off |
 | Coverage report | `npm test -- --coverage` writes text, html, and `coverage/coverage-summary.json` (CI enforces the thresholds from it) |
@@ -106,7 +106,7 @@ npm run build      # tsc -p tsconfig.json (emit to dist/)
 
 ## Contributing
 
-Contributions are welcome: bug reports, reproductions, docs and code alike. Start with [CONTRIBUTING.md](CONTRIBUTING.md); the full guide lives in the [browsersmith repo](https://github.com/jverneuer/browsersmith/blob/main/CONTRIBUTING.md). First timer? Check the [`good first issue`](https://github.com/jverneuer/browsercore-crypto/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) label. Security issues: [SECURITY.md](SECURITY.md), never a public issue.
+Contributions are welcome: bug reports, reproductions, docs and code alike. Start with [CONTRIBUTING.md](CONTRIBUTING.md); the full guide lives in the [browsersmith repo](https://github.com/jverneuer/browsersmith/blob/main/CONTRIBUTING.md). New contributors can start with the [`good first issue`](https://github.com/jverneuer/browsercore-crypto/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) label. Security issues: [SECURITY.md](SECURITY.md), never a public issue.
 
 ## License
 
